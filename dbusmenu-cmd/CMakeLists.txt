@@ -13,6 +13,7 @@ add_executable(dbusmenu-cmd
     main.cpp
 )
 
+include_directories(${dbusmenu-qt5_INCLUDE_DIRS})
 target_link_libraries(dbusmenu-cmd PRIVATE Qt5::Core Qt5::Gui Qt5::Widgets Qt::DBus dbusmenu-qt5)
 
 install(TARGETS dbusmenu-cmd DESTINATION bin)

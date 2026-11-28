@@ -6,15 +6,19 @@ set(CMAKE_CXX_STANDARD 20)
 add_subdirectory(tray)
 add_subdirectory(dbusmenu-cmd)
 
-include(FindPkgConfig)
+find_package(PkgConfig REQUIRED)
+find_package(jsoncpp REQUIRED)
 #find_library(LIBRT rt)
 #mark_as_advanced(LIBRT)
 
 pkg_check_modules(RSVG REQUIRED librsvg-2.0>=2.46)
 pkg_check_modules(SYSTEMD REQUIRED libsystemd>=0.34)
+pkg_check_modules(JSONCPP REQUIRED jsoncpp)
 
 configure_file(configure.h.in configure.h)
 
+list(APPEND PACKAGE_INCLUDES "${RSVG_INCLUDE_DIRS}")
+list(APPEND PACKAGE_INCLUDES "${JSONCPP_INCLUDE_DIRS}")
 list(APPEND EXTRA_INCLUDES "${PROJECT_SOURCE_DIR}/protocols")
 
 set(SHARE_FILES
@@ -51,7 +55,7 @@ add_executable(yatbfw
   protocols/toplevel.cpp
 )
 
-include_directories(${RSVG_INCLUDE_DIRS} ${EXTRA_INCLUDES} "${PROJECT_BINARY_DIR}")
+include_directories(${PACKAGE_INCLUDES} ${EXTRA_INCLUDES} "${PROJECT_BINARY_DIR}")
 target_link_libraries(yatbfw wayland-client++ wayland-client-extra++ wayland-cursor++ cairo ${RSVG_LIBRARIES} ${SYSTEMD_LIBRARIES} jsoncpp)
 #if(LIBRT)
 #  target_link_libraries(yatbfw "${LIBRT}")

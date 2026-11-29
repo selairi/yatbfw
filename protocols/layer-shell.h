@@ -70,7 +70,7 @@ public:
       \param surface 
       \param output 
       \param layer layer to add this surface to
-      \param name_space namespace for the layer surface
+      \param _namespace namespace for the layer surface
 
         Create a layer surface for an existing surface. This assigns the role of
         layer_surface, or raises a protocol error if another role is already
@@ -95,7 +95,7 @@ public:
         surface.
       
   */
-  zwlr_layer_surface_v1_t get_layer_surface(surface_t const& surface, output_t const& output, zwlr_layer_shell_v1_layer const& layer, std::string const& name_space);
+  zwlr_layer_surface_v1_t get_layer_surface(surface_t const& surface, output_t const& output, zwlr_layer_shell_v1_layer const& layer, std::string const& _namespace);
 
   /** \brief Minimum protocol version required for the \ref get_layer_surface function
   */
@@ -368,6 +368,30 @@ public:
   */
   bool can_set_layer() const;
 
+  /** \brief set the edge the exclusive zone will be applied to
+      \param edge 
+
+        Requests an edge for the exclusive zone to apply. The exclusive
+        edge will be automatically deduced from anchor points when possible,
+        but when the surface is anchored to a corner, it will be necessary
+        to set it explicitly to disambiguate, as it is not possible to deduce
+        which one of the two corner edges should be used.
+
+        The edge must be one the surface is anchored to, otherwise the
+        invalid_exclusive_edge protocol error will be raised.
+      
+  */
+  void set_exclusive_edge(zwlr_layer_surface_v1_anchor const& edge);
+
+  /** \brief Minimum protocol version required for the \ref set_exclusive_edge function
+  */
+  static constexpr std::uint32_t set_exclusive_edge_since_version = 5;
+
+  /** \brief Check whether the \ref set_exclusive_edge function is available with
+      the currently bound version of the protocol
+  */
+  bool can_set_exclusive_edge() const;
+
   /** \brief suggest a surface change
       \param serial 
       \param width 
@@ -438,7 +462,9 @@ enum class zwlr_layer_surface_v1_error : uint32_t
   /** \brief anchor bitfield is invalid */
   invalid_anchor = 2,
   /** \brief keyboard interactivity is invalid */
-  invalid_keyboard_interactivity = 3
+  invalid_keyboard_interactivity = 3,
+  /** \brief exclusive edge is invalid given the surface anchors */
+  invalid_exclusive_edge = 4
 };
 
 /** \brief 

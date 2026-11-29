@@ -37,7 +37,7 @@ const wl_message zwlr_layer_shell_v1_interface_events[0] = {
 const wl_interface wayland::detail::zwlr_layer_shell_v1_interface =
   {
     "zwlr_layer_shell_v1",
-    4,
+    5,
     2,
     zwlr_layer_shell_v1_interface_requests,
     0,
@@ -83,6 +83,10 @@ const wl_interface* zwlr_layer_surface_v1_interface_set_layer_request[1] = {
   nullptr,
 };
 
+const wl_interface* zwlr_layer_surface_v1_interface_set_exclusive_edge_request[1] = {
+  nullptr,
+};
+
 const wl_interface* zwlr_layer_surface_v1_interface_configure_event[3] = {
   nullptr,
   nullptr,
@@ -92,7 +96,7 @@ const wl_interface* zwlr_layer_surface_v1_interface_configure_event[3] = {
 const wl_interface* zwlr_layer_surface_v1_interface_closed_event[0] = {
 };
 
-const wl_message zwlr_layer_surface_v1_interface_requests[9] = {
+const wl_message zwlr_layer_surface_v1_interface_requests[10] = {
   {
     "set_size",
     "uu",
@@ -138,6 +142,11 @@ const wl_message zwlr_layer_surface_v1_interface_requests[9] = {
     "2u",
     zwlr_layer_surface_v1_interface_set_layer_request,
   },
+  {
+    "set_exclusive_edge",
+    "5u",
+    zwlr_layer_surface_v1_interface_set_exclusive_edge_request,
+  },
 };
 
 const wl_message zwlr_layer_surface_v1_interface_events[2] = {
@@ -156,8 +165,8 @@ const wl_message zwlr_layer_surface_v1_interface_events[2] = {
 const wl_interface wayland::detail::zwlr_layer_surface_v1_interface =
   {
     "zwlr_layer_surface_v1",
-    4,
-    9,
+    5,
+    10,
     zwlr_layer_surface_v1_interface_requests,
     2,
     zwlr_layer_surface_v1_interface_events,
@@ -214,9 +223,9 @@ zwlr_layer_shell_v1_t::operator zwlr_layer_shell_v1*() const
   return reinterpret_cast<zwlr_layer_shell_v1*> (c_ptr());
 }
 
-zwlr_layer_surface_v1_t zwlr_layer_shell_v1_t::get_layer_surface(surface_t const& surface, output_t const& output, zwlr_layer_shell_v1_layer const& layer, std::string const& name_space)
+zwlr_layer_surface_v1_t zwlr_layer_shell_v1_t::get_layer_surface(surface_t const& surface, output_t const& output, zwlr_layer_shell_v1_layer const& layer, std::string const& _namespace)
 {
-  proxy_t p = marshal_constructor(0U, &zwlr_layer_surface_v1_interface, nullptr, surface.proxy_has_object() ? reinterpret_cast<wl_object*>(surface.c_ptr()) : nullptr, output.proxy_has_object() ? reinterpret_cast<wl_object*>(output.c_ptr()) : nullptr, static_cast<uint32_t>(layer), name_space);
+  proxy_t p = marshal_constructor(0U, &zwlr_layer_surface_v1_interface, nullptr, surface.proxy_has_object() ? reinterpret_cast<wl_object*>(surface.c_ptr()) : nullptr, output.proxy_has_object() ? reinterpret_cast<wl_object*>(output.c_ptr()) : nullptr, static_cast<uint32_t>(layer), _namespace);
   return zwlr_layer_surface_v1_t(p);
 }
 
@@ -329,6 +338,17 @@ void zwlr_layer_surface_v1_t::set_layer(zwlr_layer_shell_v1_layer const& layer)
 bool zwlr_layer_surface_v1_t::can_set_layer() const
 {
   return (get_version() >= set_layer_since_version);
+}
+
+
+void zwlr_layer_surface_v1_t::set_exclusive_edge(zwlr_layer_surface_v1_anchor const& edge)
+{
+  marshal(9U, static_cast<uint32_t>(edge));
+}
+
+bool zwlr_layer_surface_v1_t::can_set_exclusive_edge() const
+{
+  return (get_version() >= set_exclusive_edge_since_version);
 }
 
 

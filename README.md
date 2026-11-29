@@ -33,10 +33,6 @@ Dependencies are:
 
 `sudo apt install pkgconf wayland-scanner++ libjsoncpp-dev wayland-protocols waylandpp-dev librsvg2-dev`
 
-Fix for  "fatal error:json/json.h: No such file or directory" create a symlink:
-
- `sudo ln -s /usr/include/jsoncpp/json/ /usr/include/json`
-
 Then run these comands:
 ```
 mkdir build

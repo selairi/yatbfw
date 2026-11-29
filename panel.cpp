@@ -251,7 +251,7 @@ void Panel::init()
     debug << "Found interface " << interface << " version " << version << std::endl;
 
     if(interface == compositor_t::interface_name) {
-      registry.bind(name, compositor, version);
+      registry.bind(name, compositor, std::min<uint32_t>(version, 5));
       debug << "Binding interface " << compositor_t::interface_name << std::endl;
     } /*else if(interface == shell_t::interface_name) {
         std::cout << "registrando " << shell_t::interface_name << std::endl;
